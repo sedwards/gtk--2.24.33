@@ -1,0 +1,44 @@
+gdkimage-quartz.c:150:39: error: 'CGWindowListCreateImage' is unavailable: obsoleted in macOS 15.0 - Please use ScreenCaptureKit instead.
+  150 |           CGImageRef root_image_ref = CGWindowListCreateImage (rect,
+      |                                       ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/CoreGraphics.framework/Headers/CGWindow.h:271:33: note: 'CGWindowListCreateImage' has been explicitly marked unavailable here
+  271 | CG_EXTERN CGImageRef __nullable CGWindowListCreateImage(CGRect screenBounds,
+      |                                 ^
+gdkimage-quartz.c:180:22: warning: 'lockFocusIfCanDraw' is deprecated: first deprecated in macOS 10.14 - To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view. [-Wdeprecated-declarations]
+  180 |           if (![view lockFocusIfCanDraw])
+      |                      ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:190:1: note: 'lockFocusIfCanDraw' has been explicitly marked deprecated here
+  190 | - (BOOL)lockFocusIfCanDraw API_DEPRECATED("To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.", macos(10.0,10.14));
+      | ^
+gdkimage-quartz.c:183:43: warning: 'initWithFocusedViewRect:' is deprecated: first deprecated in macOS 10.14 - Use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view. [-Wdeprecated-declarations]
+  183 |           rep = [[NSBitmapImageRep alloc] initWithFocusedViewRect: rect];
+      |                                           ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSBitmapImageRep.h:81:1: note: 'initWithFocusedViewRect:' has been explicitly marked deprecated here
+   81 | - (nullable instancetype)initWithFocusedViewRect:(NSRect)rect API_DEPRECATED("Use -[NSView cacheDisplayInRect:toBitmapImageRep:] to snapshot a view.", macos(10.0, 10.14));
+      | ^
+gdkimage-quartz.c:184:17: warning: 'unlockFocus' is deprecated: first deprecated in macOS 10.14 - To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view. [-Wdeprecated-declarations]
+  184 |           [view unlockFocus];
+      |                 ^
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:189:1: note: 'unlockFocus' has been explicitly marked deprecated here
+  189 | - (void)unlockFocus API_DEPRECATED("To draw, subclass NSView and implement -drawRect:; AppKit's automatic deferred display mechanism will call -drawRect: as necessary to display the view.", macos(10.0,10.14));
+      | ^
+gdkimage-quartz.c:197:39: warning: 'NSAlphaFirstBitmapFormat' is deprecated: first deprecated in macOS 10.14 [-Wdeprecated-declarations]
+  197 |       if (!le_image_data && (format & NSAlphaFirstBitmapFormat))
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       NSBitmapFormatAlphaFirst
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSBitmapImageRep.h:162:29: note: 'NSAlphaFirstBitmapFormat' has been explicitly marked deprecated here
+  162 | static const NSBitmapFormat NSAlphaFirstBitmapFormat API_DEPRECATED_WITH_REPLACEMENT("NSBitmapFormatAlphaFirst", macos(10.5,10.14)) = NSBitmapFormatAlphaFirst;
+      |                             ^
+gdkimage-quartz.c:221:35: warning: 'NSAlphaNonpremultipliedBitmapFormat' is deprecated: first deprecated in macOS 10.14 [-Wdeprecated-declarations]
+  221 |                   if (! (format & NSAlphaNonpremultipliedBitmapFormat) && alpha)
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   NSBitmapFormatAlphaNonpremultiplied
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSBitmapImageRep.h:163:29: note: 'NSAlphaNonpremultipliedBitmapFormat' has been explicitly marked deprecated here
+  163 | static const NSBitmapFormat NSAlphaNonpremultipliedBitmapFormat API_DEPRECATED_WITH_REPLACEMENT("NSBitmapFormatAlphaNonpremultiplied", macos(10.0, 10.14)) = NSBitmapFormatAlphaNonpremultiplied;
+      |                             ^
+5 warnings and 1 error generated.
+make[4]: *** [gdkimage-quartz.lo] Error 1
+make[3]: *** [all-recursive] Error 1
+make[2]: *** [all] Error 2
+make[1]: *** [all-recursive] Error 1
+make: *** [all] Error 2
